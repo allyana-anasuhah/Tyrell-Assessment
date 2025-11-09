@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Playing Cards Distributor</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    textarea { width: 100%; height: 200px; }
+  </style>
+</head>
+<body>
+  <h1>Playing Cards Distributor</h1>
+  <label>Number of people:
+    <input id="numPeople" type="number" min="1" value="4">
+  </label>
+  <button id="dealBtn">Deal Cards</button>
+
+  <h3>Result:</h3>
+  <textarea id="result" readonly></textarea>
+
+  <script>
+    document.getElementById('dealBtn').addEventListener('click', function () {
+      const n = document.getElementById('numPeople').value;
+      fetch('deal.php?n=' + encodeURIComponent(n))
+        .then(resp => resp.text())
+        .then(text => {
+          document.getElementById('result').value = text;
+        })
+        .catch(err => {
+          document.getElementById('result').value = 'Error: ' + err.message;
+        });
+    });
+  </script>
+</body>
+</html>
